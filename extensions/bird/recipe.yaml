@@ -1,0 +1,10 @@
+apiVersion: extensions.katl.dev/v1alpha1
+kind: Extension
+name: bird
+abi: katl-extension-1
+# Provisional: the `build` field is defined by katl-dev/katl#1173 (build from
+# pinned sources) and #1175 (SDK packages). The SDK bundles the shared
+# libraries that bird and birdc need into the extension's private prefix.
+build:
+  script: build.sh
+  sources: [source]

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Creates and removes one CRI sandbox with the runsc handler, so the check
+# passes only when containerd resolves the handler, starts the shim and the
+# shim starts a sandbox. `runsc do` would bypass the shim.
+set -eu
+
+crictl="crictl --runtime-endpoint unix:///run/containerd/containerd.sock"
+
+id=$($crictl runp --runtime=runsc /usr/share/gvisor/readiness-sandbox.json)
+trap '$crictl rmp --force "$id" >/dev/null' EXIT
+$crictl inspectp "$id" >/dev/null

@@ -1,0 +1,35 @@
+name: build
+
+# Not yet wired. The build, check, attest and publish jobs belong to Katl's
+# reusable extension workflow, which does not exist yet:
+#
+#   katl-dev/katl#1161  build, check and attest extensions
+#   katl-dev/katl#1162  publish tags immutably with per-version fingerprints
+#
+# Until it does, this workflow grants no permissions and has no step that can
+# publish. When the workflow exists, the single job below is replaced by
+#
+#   jobs:
+#     extensions:
+#       uses: katl-dev/katl/.github/workflows/extension-build.yml@extension-workflow-v1
+#       permissions:
+#         contents: read
+#         packages: write
+#         id-token: write
+#         attestations: write
+#
+# pinned to a released workflow tag, as the README describes.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  not-wired:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo "::warning title=Not wired::Nothing was built, checked or published. The reusable extension workflow is tracked in katl-dev/katl#1161 and #1162."
