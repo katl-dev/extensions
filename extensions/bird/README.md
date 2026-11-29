@@ -5,9 +5,9 @@ Upstream: https://bird.nic.cz, release `3.4.0`, built from source for
 
 ## Inputs
 
-`versions/3.4.0.yaml` pins the upstream release tarball by SHA-256. Upstream
-publishes neither a checksum nor a signature for it, so the committed digest is
-the trust anchor.
+The entry in the `versions:` list of `recipe.yaml` pins the upstream release
+tarball by SHA-256. Upstream publishes neither a checksum nor a signature for
+it, so the committed digest is the trust anchor.
 
 ## Licence
 

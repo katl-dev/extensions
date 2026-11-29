@@ -34,8 +34,7 @@ bundle from this repository.
 ```text
 katl-extensions.yaml            workspace: SDK version, registry, test targets
 extensions/<name>/
-  recipe.yaml                   what goes into the bundle
-  versions/<version>.yaml       one published version: revision and pinned sources
+  recipe.yaml                   what goes into the bundle, and its versions: list
   rootfs/                       files copied into the bundle: usr/ to the sysext, etc/ to the confext
 ```
 
@@ -43,9 +42,18 @@ The repository holds no build logic. A recipe's own `build` script is part of
 that recipe. Building, checking, attesting and publishing belong to Katl's
 reusable workflow, called from one workflow file at a pinned workflow tag.
 
-Every external input is a URL with a SHA-256 in a version file. Upstream
-digests are computed when a pin is added, from the bytes upstream served, and
-checked against the checksum upstream publishes when it publishes one.
+Every external input is a URL with a SHA-256 in an entry of the recipe's
+`versions:` list. Upstream digests are computed when a pin is added, from the
+bytes upstream served, and checked against the checksum upstream publishes
+when it publishes one.
+
+## Versions
+
+An extension's `recipe.yaml` ends with a `versions:` list. Each entry is one
+supported line of the extension, with its `version`, `revision` and `sources`,
+and has a `# renovate:` annotation on the line above it that lets Renovate
+update that entry. Starting a new line, or keeping an old one, is a manual
+edit: Renovate never adds a line.
 
 ## Workflow permissions and rulesets
 

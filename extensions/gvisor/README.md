@@ -6,9 +6,9 @@ is `20261123.2-katl.<revision>`.
 
 ## Inputs
 
-`versions/20261123.2.yaml` pins the upstream release tarball and the
-`LICENSE` file at the release tag, each by SHA-256. Upstream publishes only a
-SHA-512, which the pin's comment records and which matches the tarball.
+The entry in the `versions:` list of `recipe.yaml` pins the upstream release
+tarball and the `LICENSE` file at the release tag, each by SHA-256. Upstream
+publishes only a SHA-512, which the pin's comment records and which matches the tarball.
 Upstream does not sign the release, so the committed digest is the trust
 anchor.
 
