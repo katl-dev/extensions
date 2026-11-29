@@ -4,6 +4,10 @@ System extensions for KatlOS that Katl publishes, built against the external
 extension ABI `katl-extension-1` (ADR-020 in
 [katl-dev/katl](https://github.com/katl-dev/katl)).
 
+The repository's recipes, workflows and scripts are MIT licensed (see
+[LICENSE](LICENSE)), and each built extension also carries the licenses of the
+upstream software it packages.
+
 ## Status
 
 Nothing here builds or publishes yet. The recipes, source pins and licence
