@@ -1,0 +1,12 @@
+[Unit]
+Description=gVisor sandbox readiness
+Requires=containerd.service
+After=containerd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/gvisor/ready
+
+[Install]
+WantedBy=multi-user.target

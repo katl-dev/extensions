@@ -1,0 +1,7 @@
+apiVersion: extensions.katl.dev/v1alpha1
+kind: Workspace
+sdk: "1"
+registry: ghcr.io/katl-dev/extensions
+# No KatlOS release advertises katl-extension-1 yet, so there is no target to
+# test against. Add the first advertising release when it exists.
+testTargets: []

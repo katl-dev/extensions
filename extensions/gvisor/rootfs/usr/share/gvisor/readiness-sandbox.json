@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "name": "gvisor-ready",
+    "namespace": "default",
+    "uid": "gvisor-ready",
+    "attempt": 1
+  },
+  "log_directory": "/run/gvisor-ready",
+  "linux": {
+    "security_context": {
+      "namespace_options": { "network": 2 }
+    }
+  }
+}

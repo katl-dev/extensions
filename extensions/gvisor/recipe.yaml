@@ -1,0 +1,21 @@
+apiVersion: extensions.katl.dev/v1alpha1
+kind: Extension
+name: gvisor
+abi: katl-extension-1
+# Static binaries only. runsc looks for its sidecar binaries in gvisor-bin
+# next to itself, so everything it runs lives in the private prefix and the
+# shim is the only file on PATH. rootfs/etc/gvisor/runsc.toml names runsc by
+# absolute path.
+install:
+  - { from: tarball, path: containerd-shim-runsc-v1, to: /usr/bin/containerd-shim-runsc-v1 }
+  - { from: tarball, path: runsc, to: /usr/lib/gvisor/runsc }
+  - { from: tarball, path: gvisor-bin/gvisor_sentry, to: /usr/lib/gvisor/gvisor-bin/gvisor_sentry }
+  - { from: tarball, path: gvisor-bin/gvisor-proc-umounter, to: /usr/lib/gvisor/gvisor-bin/gvisor-proc-umounter }
+  - { from: tarball, path: gvisor-bin/gvisor-sentry-prewarmer, to: /usr/lib/gvisor/gvisor-bin/gvisor-sentry-prewarmer }
+  - { from: tarball, path: gvisor-bin/checkpointgofer, to: /usr/lib/gvisor/gvisor-bin/checkpointgofer }
+  - { from: tarball, path: gvisor-bin/runsc-fd-parking, to: /usr/lib/gvisor/gvisor-bin/runsc-fd-parking }
+  - { from: tarball, path: gvisor-bin/runsc-metric-server, to: /usr/lib/gvisor/gvisor-bin/runsc-metric-server }
+  - { from: tarball, path: gvisor-bin/runsc-netgofer, to: /usr/lib/gvisor/gvisor-bin/runsc-netgofer }
+  - { from: license, to: /usr/share/licenses/gvisor/LICENSE }
+requires:
+  - { kind: interface, name: containerd.shim, in: ["v2"] }

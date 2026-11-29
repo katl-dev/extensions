@@ -1,0 +1,11 @@
+version: "20261123.2"
+revision: 1
+sources:
+  # Upstream publishes only the SHA-512, which matches this file:
+  # 124075661a9a40451f3e8c4ba363778a538bfb36521fbebb96a4945f261920383ccce2c6e39081f355907d4767730de48abe548f978cffe19a640353e96dd84d
+  tarball:
+    url: https://storage.googleapis.com/gvisor/releases/release/20261123.2/x86_64/gvisor.tar.zstd
+    sha256: 1793045ec41a8f2666a4e59de9c348c3972f5ec67ae13d6b3358b69c1c1f2b5f
+  license:
+    url: https://raw.githubusercontent.com/google/gvisor/release-20261123.2/LICENSE
+    sha256: 0fbab5c58efbdf6d31e8085214f2dd821659c03d73cff3ed2b08e98826ea1cd9
