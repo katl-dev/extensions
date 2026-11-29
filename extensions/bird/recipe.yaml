@@ -8,3 +8,13 @@ abi: katl-extension-1
 build:
   script: build.sh
   sources: [source]
+versions:
+  # renovate: datasource=custom.bird packageName=bird depName=bird
+  - version: "3.4.0"
+    revision: 1
+    sources:
+      # Upstream publishes neither a checksum nor a signature for this file, so
+      # the digest below is the trust anchor.
+      source:
+        url: https://bird.nic.cz/download/bird-${version}.tar.gz
+        sha256: ee8900c98de7b4da0f2b5480eb66adc3aca6961baeba4ac949481ccac3ed365f
