@@ -9,10 +9,16 @@ The entry in the `versions:` list of `recipe.yaml` pins the upstream release
 tarball by SHA-256. Upstream publishes neither a checksum nor a signature for
 it, so the committed digest is the trust anchor.
 
+## Layout
+
+BIRD is configured with the prefix `/opt/katl/bird`, so everything it ships is
+there. `/usr/bin/bird` and `/usr/bin/birdc` are command entries that link to
+it, and the unit names the programs under the prefix.
+
 ## Licence
 
 BIRD is GPL-2.0-or-later; its `README` states the terms and is installed under
-`/usr/share/licenses/bird`. The tarball has no separate licence text. The
+`/opt/katl/bird/share/licenses`. The tarball has no separate licence text. The
 pinned source URL and digest identify the corresponding source.
 
 ## Open items
