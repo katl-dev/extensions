@@ -1,0 +1,20 @@
+[Unit]
+Description=Wait for chrony to synchronise the clock
+Documentation=man:chronyc(1)
+Requires=chronyd.service
+After=chronyd.service
+Before=time-sync.target
+Wants=time-sync.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Runs as root: chronyc creates its reply socket in chronyd's directory.
+ExecStart=/opt/katl/chrony/bin/chronyc -h /run/chrony/chronyd.sock waitsync 0 0.1 0.0 1
+TimeoutStartSec=180
+ProtectSystem=full
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

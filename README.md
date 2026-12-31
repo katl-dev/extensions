@@ -32,6 +32,7 @@ bundle from this repository.
 | --- | --- | --- |
 | [gvisor](extensions/gvisor) | 20261123.2 | #2 |
 | [bird](extensions/bird) | 3.4.0 | #3 |
+| [chrony](extensions/chrony) | 4.9 | [katl-dev/katl#2026](https://github.com/katl-dev/katl/issues/2026) |
 
 ## Layout
 

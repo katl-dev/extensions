@@ -1,0 +1,22 @@
+[Unit]
+Description=chrony NTP daemon
+Documentation=man:chronyd(8)
+Conflicts=systemd-timesyncd.service
+After=network.target
+
+[Service]
+Type=notify
+# -u names the user that owns the socket directory, and -U allows a start
+# without root.
+ExecStart=/opt/katl/chrony/sbin/chronyd -n -U -u chrony -f /etc/chrony/chrony.conf
+DynamicUser=yes
+User=chrony
+AmbientCapabilities=CAP_SYS_TIME
+CapabilityBoundingSet=CAP_SYS_TIME
+StateDirectory=chrony
+RuntimeDirectory=chrony
+RuntimeDirectoryMode=0750
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
