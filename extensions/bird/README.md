@@ -9,16 +9,30 @@ The entry in the `versions:` list of `recipe.yaml` pins the upstream release
 tarball by SHA-256. Upstream publishes neither a checksum nor a signature for
 it, so the committed digest is the trust anchor.
 
+## Layout
+
+BIRD is configured with the prefix `/opt/katl/bird`, so everything it ships is
+there. `/usr/bin/bird` and `/usr/bin/birdc` are command entries that link to
+it, and the unit names the programs under the prefix.
+
 ## Licence
 
 BIRD is GPL-2.0-or-later; its `README` states the terms and is installed under
-`/usr/share/licenses/bird`. The tarball has no separate licence text. The
+`/opt/katl/bird/share/licenses`. The tarball has no separate licence text. The
 pinned source URL and digest identify the corresponding source.
+
+`birdc` links GNU Readline (GPL-3.0-or-later) and ncurses statically from the
+extension SDK, so that binary is distributed under GPL-3.0-or-later. Both
+licence texts are installed beside BIRD's, and `SOURCE` there names the BIRD
+tarball, the Fedora source packages of both libraries and this repository.
 
 ## Open items
 
 - `build` and its `SOURCE_DIR` and `DESTDIR` contract are provisional until
-  katl-dev/katl#1173 and #1175 define them. Nothing here has been built.
+  katl-dev/katl#1173 and #1175 define them.
+- The recipe needs an extension SDK with `flex`, `bison`, `m4` and the readline
+  and ncurses static libraries (katl-dev/katl#2226). It has been built with a
+  local SDK only.
 - The unit reads `/etc/bird/bird.conf`, because the ABI allows an extension's
   own configuration only under `/etc/<id>`. The legacy in-tree extension read
   `/etc/bird.conf`, so a configuration moves when an operator replaces one with

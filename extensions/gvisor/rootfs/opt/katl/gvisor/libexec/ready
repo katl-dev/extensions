@@ -6,6 +6,6 @@ set -eu
 
 crictl="crictl --runtime-endpoint unix:///run/containerd/containerd.sock"
 
-id=$($crictl runp --runtime=runsc /usr/share/gvisor/readiness-sandbox.json)
+id=$($crictl runp --runtime=runsc /opt/katl/gvisor/share/readiness-sandbox.json)
 trap '$crictl rmp --force "$id" >/dev/null' EXIT
 $crictl inspectp "$id" >/dev/null

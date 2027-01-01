@@ -39,8 +39,13 @@ bundle from this repository.
 katl-extensions.yaml            workspace: SDK version, registry, test targets
 extensions/<name>/
   recipe.yaml                   what goes into the bundle, and its versions: list
-  rootfs/                       files copied into the bundle: usr/ to the sysext, etc/ to the confext
+  rootfs/                       files copied into the bundle: usr/ and opt/ to the sysext, etc/ to the confext
 ```
+
+An extension keeps its programs, libraries, data and licence texts under its
+private prefix, `/opt/katl/<name>`. A command, or a containerd shim, is also
+linked from `/usr/bin` by a relative link in `rootfs/`. A unit names programs
+by their paths under the prefix.
 
 The repository holds no build logic. A recipe's own `build` script is part of
 that recipe. Building, checking, attesting and publishing belong to Katl's

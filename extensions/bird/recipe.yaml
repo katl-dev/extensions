@@ -3,8 +3,8 @@ kind: Extension
 name: bird
 abi: katl-extension-1
 # Provisional: the `build` field is defined by katl-dev/katl#1173 (build from
-# pinned sources) and #1175 (SDK packages). The SDK bundles the shared
-# libraries that bird and birdc need into the extension's private prefix.
+# pinned sources) and #1175 (SDK packages). birdc links readline and ncurses
+# statically from the SDK, so the programs need only glibc.
 build:
   script: build.sh
   sources: [source]

@@ -1,4 +1,4 @@
-binary_name = "/usr/lib/gvisor/runsc"
+binary_name = "/opt/katl/gvisor/bin/runsc"
 
 [runsc_config]
   platform = "systrap"
