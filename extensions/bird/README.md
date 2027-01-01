@@ -23,8 +23,8 @@ pinned source URL and digest identify the corresponding source.
 
 `birdc` links GNU Readline (GPL-3.0-or-later) and ncurses statically from the
 extension SDK, so that binary is distributed under GPL-3.0-or-later. Both
-licence texts are installed beside BIRD's. Their corresponding source is the
-Fedora source packages of the versions in the SDK image that the bundle records.
+licence texts are installed beside BIRD's, and `SOURCE` there names the BIRD
+tarball, the Fedora source packages of both libraries and this repository.
 
 ## Open items
 

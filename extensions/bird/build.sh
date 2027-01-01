@@ -28,6 +28,27 @@ install -m 0644 /usr/share/licenses/readline/COPYING \
 	"${DESTDIR}/opt/katl/bird/share/licenses/readline-COPYING"
 install -m 0644 /usr/share/licenses/ncurses-base/COPYING \
 	"${DESTDIR}/opt/katl/bird/share/licenses/ncurses-COPYING"
+# birdc is distributed under the GPL with Readline in it, so the bundle says
+# where all of its source is. Fedora keeps every build of a package in Koji.
+fedora_source() {
+	rpm -q --qf "https://kojipkgs.fedoraproject.org/packages/$1/%{VERSION}/%{RELEASE}/src/%{SOURCERPM}\n" "$1-static"
+}
+readline=$(fedora_source readline)
+ncurses=$(fedora_source ncurses)
+bird=$(sha256sum /workspace/_build/sources/*)
+cat >"${DESTDIR}/opt/katl/bird/share/licenses/SOURCE" <<END
+The source of the programs in this extension:
+
+BIRD $(cat VERSION)
+  https://bird.nic.cz/download/bird-$(cat VERSION).tar.gz
+  sha256 ${bird%% *}
+GNU Readline, linked statically into birdc
+  ${readline}
+ncurses, linked statically into birdc
+  ${ncurses}
+Build script and unit files
+  https://github.com/katl-dev/extensions, extensions/bird
+END
 
 # make install also creates the run state directory and an example
 # configuration, which is not the extension's to ship.
