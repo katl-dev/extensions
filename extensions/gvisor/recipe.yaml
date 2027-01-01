@@ -17,8 +17,6 @@ install:
   - { from: tarball, path: gvisor-bin/runsc-metric-server, to: /opt/katl/gvisor/bin/gvisor-bin/runsc-metric-server }
   - { from: tarball, path: gvisor-bin/runsc-netgofer, to: /opt/katl/gvisor/bin/gvisor-bin/runsc-netgofer }
   - { from: license, to: /opt/katl/gvisor/share/licenses/LICENSE }
-requires:
-  - { kind: interface, name: containerd.shim, in: ["v2"] }
 versions:
   # renovate: datasource=github-tags packageName=google/gvisor depName=gvisor extractVersion=^release-(?<version>.+)$
   - version: "20261123.2"
