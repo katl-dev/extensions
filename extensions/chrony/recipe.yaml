@@ -2,6 +2,9 @@ apiVersion: extensions.katl.dev/v1alpha1
 kind: Extension
 name: chrony
 abi: katl-extension-1
+# chronyd takes over from systemd-timesyncd.service; Katl masks it while this
+# extension is selected.
+replacesUnits: [systemd-timesyncd.service]
 # Compiled for the private prefix. The programs need only libc, libm and
 # libpthread, so no library is bundled.
 build:

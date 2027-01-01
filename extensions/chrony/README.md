@@ -20,15 +20,52 @@ available.
 | `/opt/katl/chrony` | `sbin/chronyd`, `bin/chronyc`, man pages and licence |
 | `/usr/bin/chronyc` | command entry |
 | `/etc/chrony/chrony.conf` | default configuration, which `configuration:` can replace |
-| `chronyd.service` | the daemon, as a dynamic user with `CAP_SYS_TIME` |
-| `chrony-wait.service` | active once the clock is synchronised; fails after 180 seconds |
+| `chronyd.service` | the daemon, started with `-s` as a dynamic user with `CAP_SYS_TIME` |
+| `chrony-wait.service` | pulled in by `chronyd.service`; holds `time-sync.target` until the clock is synchronised, and fails after 180 seconds |
+
+The recipe declares `replacesUnits: [systemd-timesyncd.service]`, so KatlOS
+masks that service while the extension is selected.
 
 ## On a node
 
-Enable `chronyd.service` and `chrony-wait.service`, and mask
-`systemd-timesyncd.service` with `hostConfiguration.maskedUnits`. Do not mark
-either unit required for boot health: an unreachable time server would fail the
-boot.
+Select the bundle and name its daemon as the time provider, on the node or in
+`spec.defaults`:
+
+```yaml
+timeSync:
+  provider: chronyd.service
+```
+
+`timeSync.provider` needs a KatlOS release that has it
+([katl-dev/katl#2123](https://github.com/katl-dev/katl/issues/2123)). No
+`enabledUnits` or `maskedUnits` entry is needed. If the configuration masks
+`systemd-timesyncd.service` for an earlier chrony bundle, remove that entry
+when you select this one.
+
+Do not mark either unit required for boot health: an unreachable time server
+would fail the boot.
+
+## Drift file and clock floor
+
+The default `chrony.conf` sets `driftfile /var/lib/chrony/drift`, in the
+unit's `StateDirectory`, which persists across reboots. A `chrony.conf`
+supplied through `configuration:` must keep that line. The file holds two
+things that `chronyd` uses at its next start:
+
+- The frequency correction. A node that forgets it at every boot can drift
+  past a clock skew limit, such as Ceph's 50 ms, while `chronyd` measures it
+  again.
+- A clock floor. With `-s`, `chronyd` moves a clock that is behind the file's
+  modification time forward to it, which covers a node whose real-time clock
+  is missing or wrong.
+
+`chronyd` writes the file when it stops, and at most once an hour while it
+updates the clock. After a power loss the floor is therefore the last hourly
+write. `rtcsync`, which has the kernel copy the synchronised time to the
+real-time clock, works alongside both.
+
+The unit gives `chronyd` no access to the real-time clock device, so `-s`
+relies on the drift file.
 
 ## Licence
 
