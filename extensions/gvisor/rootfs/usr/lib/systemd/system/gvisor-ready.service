@@ -1,12 +1,12 @@
 [Unit]
 Description=gVisor sandbox readiness
-Requisite=containerd.service
-After=containerd.service
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+RuntimeDirectory=gvisor-ready
 ExecStart=/opt/katl/gvisor/libexec/ready
+TimeoutStartSec=60
 
 [Install]
 WantedBy=multi-user.target

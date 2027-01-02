@@ -2,6 +2,12 @@ apiVersion: extensions.katl.dev/v1alpha1
 kind: Extension
 name: gvisor
 abi: katl-extension-1
+# The shim serves only containerd's task API 3, which no image shows.
+requires:
+  - kind: interface
+    name: containerd.shim
+    comparison: any-of
+    operand: ["3"]
 # Static binaries only, all under the private prefix. runsc looks for its
 # sidecar binaries in gvisor-bin next to itself, and
 # rootfs/etc/gvisor/runsc.toml names runsc by absolute path. containerd finds
@@ -27,6 +33,8 @@ versions:
       tarball:
         url: https://storage.googleapis.com/gvisor/releases/release/${version}/${arch}/gvisor.tar.zstd
         sha256: 1793045ec41a8f2666a4e59de9c348c3972f5ec67ae13d6b3358b69c1c1f2b5f
+        license: Apache-2.0
       license:
         url: https://raw.githubusercontent.com/google/gvisor/release-${version}/LICENSE
         sha256: 0fbab5c58efbdf6d31e8085214f2dd821659c03d73cff3ed2b08e98826ea1cd9
+        license: Apache-2.0
