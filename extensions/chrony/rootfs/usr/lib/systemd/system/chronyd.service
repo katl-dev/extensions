@@ -11,6 +11,7 @@ Type=notify
 # -u names the user that owns the socket directory, and -U allows a start
 # without root. -s restores the clock, forward to the drift file's last write
 # when the clock is behind it. The drift file is in the state directory.
+ExecStartPre=/opt/katl/chrony/libexec/check-sources
 ExecStart=/opt/katl/chrony/sbin/chronyd -n -U -s -u chrony -f /etc/chrony/chrony.conf
 DynamicUser=yes
 User=chrony

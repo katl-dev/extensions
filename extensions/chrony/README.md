@@ -19,7 +19,7 @@ available.
 | --- | --- |
 | `/opt/katl/chrony` | `sbin/chronyd`, `bin/chronyc`, man pages and licence |
 | `/usr/bin/chronyc` | command entry |
-| `/etc/chrony/chrony.conf` | default configuration, which `configuration:` can replace |
+| `/etc/chrony/chrony.conf` | settings without time servers, which `configuration:` replaces |
 | `chronyd.service` | the daemon, started with `-s` as a dynamic user with `CAP_SYS_TIME` |
 | `chrony-wait.service` | pulled in by `chronyd.service`; holds `time-sync.target` until the clock is synchronised, and fails after 180 seconds |
 
@@ -28,13 +28,32 @@ masks that service while the extension is selected.
 
 ## On a node
 
-Select the bundle and name its daemon as the time provider, on the node or in
-`spec.defaults`:
+The extension names no time servers. Select the bundle, give it your servers and
+name its daemon as the time provider, on the node or in `spec.defaults`:
 
 ```yaml
+systemExtensions:
+  - bundle: ghcr.io/katl-dev/extensions/chrony:4.9-katl.1
+    configuration:
+      files:
+        - path: /etc/chrony/chrony.conf
+          content: |
+            server ntp1.example.net iburst
+            server ntp2.example.net iburst
+            driftfile /var/lib/chrony/drift
+            makestep 1.0 3
+            rtcsync
+            cmdport 0
 timeSync:
   provider: chronyd.service
 ```
+
+Without a `server`, `pool`, `peer`, `refclock`, `sourcedir` or `local` line,
+counting included files, `chronyd.service` fails to start and logs what to add.
+`katlctl cluster apply` then fails and keeps the previous selection. A node
+installed or upgraded with such a selection still boots, without time
+synchronisation, and `katlctl node status` warns that `chronyd.service` has
+failed; `katlctl system-extension status` shows the logged line.
 
 `timeSync.provider` needs a KatlOS release that has it
 ([katl-dev/katl#2123](https://github.com/katl-dev/katl/issues/2123)). No
