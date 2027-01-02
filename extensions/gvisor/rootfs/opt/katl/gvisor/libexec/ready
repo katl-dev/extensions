@@ -1,11 +1,14 @@
 #!/bin/sh
-# Creates and removes one CRI sandbox with the runsc handler, so the check
-# passes only when containerd resolves the handler, starts the shim and the
-# shim starts a sandbox. `runsc do` would bypass the shim.
+# Starts one sandbox and runs `true` in it, which proves that the platform, the
+# sidecar binaries and this node's kernel work together. It needs no network,
+# image or Kubernetes, so it can gate the first boot of a node that has not
+# joined a cluster. It does not go through containerd: nothing in the KatlOS
+# runtime can start a containerd task without the Kubernetes payload and a
+# pulled sandbox image.
 set -eu
 
-crictl="crictl --runtime-endpoint unix:///run/containerd/containerd.sock"
-
-id=$($crictl runp --runtime=runsc /opt/katl/gvisor/share/readiness-sandbox.json)
-trap '$crictl rmp --force "$id" >/dev/null' EXIT
-$crictl inspectp "$id" >/dev/null
+exec /opt/katl/gvisor/bin/runsc \
+	--root="${RUNTIME_DIRECTORY:?}" \
+	--platform=systrap \
+	--network=none \
+	do /usr/bin/true
