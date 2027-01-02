@@ -1,0 +1,25 @@
+[Unit]
+Description=chrony NTP daemon
+Documentation=man:chronyd(8)
+Conflicts=systemd-timesyncd.service
+After=network.target
+# Holds time-sync.target when only this unit is enabled or named.
+Wants=chrony-wait.service
+
+[Service]
+Type=notify
+# -u names the user that owns the socket directory, and -U allows a start
+# without root. -s restores the clock, forward to the drift file's last write
+# when the clock is behind it. The drift file is in the state directory.
+ExecStart=/opt/katl/chrony/sbin/chronyd -n -U -s -u chrony -f /etc/chrony/chrony.conf
+DynamicUser=yes
+User=chrony
+AmbientCapabilities=CAP_SYS_TIME
+CapabilityBoundingSet=CAP_SYS_TIME
+StateDirectory=chrony
+RuntimeDirectory=chrony
+RuntimeDirectoryMode=0750
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
